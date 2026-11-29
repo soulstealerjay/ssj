@@ -1,39 +1,702 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jay's Backend</title>
-  <meta name="description" content="Jay's backend. It's literally just a backend, nothing special. Soul Stealer Jay (Jay Rose).">
-  <meta name="author" content="Soul Stealer Jay">
-  <link rel="canonical" href="https://soulstealerjay.fyi/">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="script.js?v=1" defer></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="[soul stealer jay] - gaming reviews and gameplay, the occasional original song, the occasional tech video. watch on youtube." />
+<meta name="google-adsense-account" content="ca-pub-3928755014861063" />
+<link rel="icon" href="data:," />
+<title>[soul stealer jay] - gaming, reviews, gameplay, music</title>
+<style>
+  :root{
+    --bg:#020a10;
+    --bg-raise:rgba(5,24,32,.82);
+    --ink:#f2f7f4;
+    --ink-dim:#9db8b0;
+    --line:rgba(110,200,185,.24);
+    --red:#ff4a4a;
+    --cyan:#2fb9ff;
+    --blue:#1e7dff;
+    --green:#22e58a;
+    --magenta:#3effa8;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --condensed:"Helvetica Neue Condensed","HelveticaNeue-CondensedBold","Helvetica Neue",Helvetica,"Arial Narrow",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);text-transform:lowercase;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh;
+  }
 
-  <meta property="og:title" content="Jay's Backend">
-  <meta property="og:description" content="It's literally just a backend, nothing special.">
-  <meta property="og:url" content="https://soulstealerjay.fyi/">
-  <meta property="og:type" content="website">
+  body::before{
+    content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+    background:linear-gradient(120deg,#010409 0%,#02182e 24%,#032a22 48%,#021226 72%,#042e1a 100%);
+    background-size:320% 320%;
+    animation:roll 28s ease-in-out infinite alternate;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,transparent 0%,rgba(0,0,0,.38) 78%,rgba(0,0,0,.62) 100%);
+  }
+  @keyframes roll{
+    0%{background-position:0% 40%;transform:rotate(0deg) scale(1)}
+    50%{background-position:100% 60%}
+    100%{background-position:20% 90%;transform:rotate(2deg) scale(1.06)}
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  .scanlines{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;background:repeating-linear-gradient(to bottom,transparent 0 2px,#000 2px 3px)}
+  a{color:inherit}
+  button,[role="button"],summary,a.btn,a.card-link{min-height:2.75rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  .topstrip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-dim)}
+  .rec{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+  .rec i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.12}}
+  .topnav{display:flex;gap:4px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;padding:10px 10px;display:inline-flex;align-items:center}
+  .topnav a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:640px){.topnav{display:none}}
+  .bump{padding:64px 0 8px;text-align:center}
 
-  <!-- AdSense account meta tag -->
-  <meta name="google-adsense-account" content="ca-pub-3928755014861063">
+  .wordmark{
+    font-family:var(--condensed);font-stretch:condensed;font-weight:700;letter-spacing:-.02em;line-height:.95;
+    font-size:clamp(2.8rem,10vw,6.6rem);margin:calc(.35em - 4px) 0 calc(.3em - 8px);padding:4px 7px 8px;cursor:pointer;user-select:none;
+    display:inline-block;position:relative;color:var(--ink);
+    text-shadow:1.5px 0 0 rgba(47,185,255,.55),-1.5px 0 0 rgba(34,229,138,.5);
+  }
+  .wordmark::before,.wordmark::after{
+    content:attr(data-text);position:absolute;inset:0;padding:4px 7px 8px;box-sizing:border-box;overflow:visible;pointer-events:none;white-space:normal;text-align:center;
+  }
+  .wordmark::before{color:var(--cyan);opacity:.55;clip-path:inset(16% 0 62% 0);animation:glitch-a 4.2s steps(1) infinite}
+  .wordmark::after{color:var(--green);opacity:.5;clip-path:inset(64% 0 10% 0);animation:glitch-b 5.1s steps(1) infinite}
+  @keyframes glitch-a{0%,91%{transform:translate(1px,0)}92%{transform:translate(3px,-1px)}94%{transform:translate(-1px,0)}96%,100%{transform:translate(1px,0)}}
+  @keyframes glitch-b{0%,88%{transform:translate(-1px,0)}89%{transform:translate(-3px,1px)}91%{transform:translate(1px,0)}93%,100%{transform:translate(-1px,0)}}
+  .wordmark:hover{text-shadow:3px 0 0 var(--cyan),-3px 0 0 var(--green)}
+  .tagline{font-size:clamp(1rem,2.4vw,1.25rem);color:var(--ink-dim);line-height:1.6;max-width:560px;margin:0 auto}
+  .tagline strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 10px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;text-decoration:none;font-weight:600;font-size:1rem;border:1px solid var(--ink)}
+  .btn.solid{background:var(--ink);color:#031018}
+  .btn.solid:hover{background:var(--cyan);border-color:var(--cyan);color:#02101c}
+  .btn.ghost{background:rgba(2,16,24,.35)}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn .arr{font-family:var(--mono);font-weight:400}
+  .fineprint{font-family:var(--mono);font-size:.75rem;color:var(--ink-dim);margin-top:14px}
+  section{padding:72px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:700;letter-spacing:-.02em;margin:0}
+  .sec-head .no{font-family:var(--mono);font-size:.8rem;color:var(--ink-dim)}
+  .sec-sub{color:var(--ink-dim);line-height:1.65;max-width:640px;margin:0 0 30px}
+  .vids{border-top:1px solid var(--line)}
+  .vid{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:20px 6px;border-bottom:1px solid var(--line);text-decoration:none}
+  .vid:hover{background:var(--bg-raise)}
+  .vid:hover .vid-title{text-decoration:underline;text-underline-offset:4px}
+  .vid-rank{font-family:var(--mono);font-size:.85rem;color:var(--ink-dim)}
+  .vid-rank .dot{display:block;width:8px;height:8px;margin-top:8px;background:var(--cyan)}
+  .vid:nth-child(2) .vid-rank .dot{background:var(--green)}
+  .vid:nth-child(3) .vid-rank .dot{background:var(--blue)}
+  .vid-title{font-size:clamp(1.1rem,3vw,1.45rem);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .vid-meta{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);margin-top:6px}
+  @media (max-width:560px){.vid{grid-template-columns:1fr}.vid-rank{display:none}}
+  .music-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--bg-raise)}
+  @media (max-width:720px){.music-grid{grid-template-columns:1fr}}
+  .album{padding:26px 24px}
+  .album + .album{border-left:1px solid var(--line)}
+  @media (max-width:720px){.album + .album{border-left:none;border-top:1px solid var(--line)}}
+  .album .yr{font-family:var(--mono);font-size:.78rem;color:var(--cyan);letter-spacing:.06em}
+  .album:nth-child(2) .yr{color:var(--green)}
+  .album h3{margin:8px 0 6px;font-size:1.5rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .album p{margin:0;color:var(--ink-dim);line-height:1.6;font-size:.95rem}
+  .tracks{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+  .tracks .lbl{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);margin-right:4px}
+  .track{font-family:var(--mono);font-size:.9rem;border:1px solid var(--line);padding:9px 14px;background:var(--bg-raise)}
+  .about-bump{text-align:center;padding:44px 24px;border:1px solid var(--line);background:var(--bg-raise)}
+  .about-bump blockquote{margin:0 auto;max-width:600px;font-size:clamp(1.2rem,3.4vw,1.7rem);line-height:1.5;font-weight:600;letter-spacing:-.01em}
+  .about-bump .who{margin-top:22px;font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);line-height:1.9}
+  .about-bump .who a{text-underline-offset:3px}
+  .privacy{border:1px solid var(--line);padding:30px 26px;background:var(--bg-raise)}
+  .privacy h3{margin:26px 0 8px;font-size:1.05rem}
+  .privacy h3:first-child{margin-top:0}
+  .privacy p{margin:0 0 12px;color:var(--ink-dim);line-height:1.7;max-width:70ch}
+  .privacy p strong{color:var(--ink)}
+  .privacy a{text-underline-offset:3px}
+  .privacy ul{margin:0 0 12px;padding-left:20px;color:var(--ink-dim);line-height:1.8}
+  .privacy .updated{font-family:var(--mono);font-size:.75rem;color:var(--ink-dim)}
 
-  <!-- AdSense code snippet -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3928755014861063"
-    crossorigin="anonymous"></script>
+  .bk{display:none;position:fixed;inset:0;z-index:70;overflow-y:auto;background:#050505;color:#f2f2f2;text-transform:lowercase;cursor:crosshair;animation:bk-flicker 6s infinite}
+  .bk.open{display:block}
+  html.inverted{filter:invert(1) hue-rotate(180deg)}
+  html.inverted:has(body.white-mode){filter:none}
+  body.white-mode{
+    color-scheme:light;
+    --bg:#e8f3ef;
+    --bg-raise:rgba(255,255,255,.78);
+    --ink:#0a1c22;
+    --ink-dim:#40605a;
+    --line:rgba(8,90,74,.3);
+  }
+  body.white-mode::before{
+    background:linear-gradient(120deg,#f4fbff 0%,#dcefff 24%,#d8f6e7 48%,#e3f0ff 72%,#dcf9e9 100%);
+    background-size:320% 320%;
+  }
+  body.white-mode::after{
+    background:radial-gradient(ellipse at 50% 0%,transparent 0%,rgba(10,50,40,.06) 78%,rgba(10,50,40,.14) 100%);
+  }
+  body.white-mode .btn.solid{color:#eef8f3}
+  body.white-mode .toast{color:#eef8f3}
+  body.white-mode .album .yr{color:#0b7ea8}
+  body.white-mode .album:nth-child(2) .yr{color:#0a8a54}
+  body.white-mode .bk{background:#f2f2f0;color:#141414}
+  body.white-mode .bk-h1{color:#141414}
+  body.white-mode .bk-h2{color:#c40000}
+  body.white-mode .bk-h3{color:#c40000;border-bottom-color:#c40000}
+  body.white-mode .bk em{color:#666}
+  body.white-mode .bk a{color:#0077b6;background-image:linear-gradient(#0077b6,#0077b6)}
+  body.white-mode .bk a:hover{color:#141414}
+  body.white-mode .bk-nav button{color:#0077b6}
+  body.white-mode .bk-nav button:hover{color:#141414}
+  body.white-mode .bk-listing th,body.white-mode .bk-listing td{border-bottom-color:#ccc}
+  body.white-mode .bk-listing th{color:#666}
+  body.white-mode .bk-listing .note{color:#666}
+  body.white-mode .bk-listing button{color:#0077b6}
+  body.white-mode .bk-listing button:hover{color:#141414}
+  body.white-mode .bk-status{border-bottom-color:#ccc}
+  body.white-mode .bk-up{color:#0a7a33}
+  body.white-mode .bk-warn{color:#9a7200}
+  body.white-mode .bk-down{color:#c40000}
+  body.white-mode .bk-log{background:#fff;border-color:#ccc;color:#141414}
+  body.white-mode .bk-log .t{color:#666}
+  body.white-mode .bk-log .i{color:#0a7a33}
+  body.white-mode .bk-log .w{color:#9a7200}
+  body.white-mode .bk-log .e{color:#c40000}
+  body.white-mode .bk-terminal .ok{color:#0a7a33}
+  body.white-mode .bk-terminal .bad{color:#c40000}
+  body.white-mode .bk-foot{color:#666;border-top-color:#ccc}
+  .bk::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+  .bk-rec{position:fixed;top:12px;left:16px;z-index:9999;font-family:"Courier New",Courier,monospace;font-size:.75rem;letter-spacing:.15em;color:#ff1a1a;pointer-events:none;animation:bk-blink 1.2s steps(1) infinite}
+  @keyframes bk-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes bk-flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.92}94%{opacity:1}97%{opacity:.95}}
+  .bk-main{width:100%;max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 2rem;flex:1}
+  .bk-view{display:none}
+  .bk-view.on{display:block}
+  .bk-view.center{text-align:center;min-height:70vh;flex-direction:column;justify-content:center;align-items:center}
+  .bk-view.center.on{display:flex}
+  .bk-h1{margin:0 0 .5rem;font-size:clamp(2.2rem,8vw,4.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;color:#f2f2f2;text-shadow:2px 0 #00e5ff,-2px 0 #ff00e6;animation:bk-glitch 3s infinite;cursor:pointer}
+  @keyframes bk-glitch{0%,90%,100%{transform:translate(0);text-shadow:2px 0 #00e5ff,-2px 0 #ff00e6}92%{transform:translate(-3px,1px) skewX(4deg);text-shadow:5px 0 #00e5ff,-5px 0 #ff00e6}94%{transform:translate(3px,-1px) skewX(-4deg);text-shadow:-5px 0 #00e5ff,5px 0 #ff00e6}96%{transform:translate(-1px,2px);text-shadow:3px 2px #00e5ff,-3px -2px #ff00e6}}
+  .bk-h2{margin:0 0 1.5rem;font-family:"Courier New",Courier,monospace;font-size:clamp(1rem,3vw,1.4rem);font-weight:400;color:#ff1a1a;animation:bk-neon 2.5s ease-in-out infinite;cursor:pointer}
+  .bk-h2::before{content:"> "}
+  .bk-h2::after{content:"_";animation:bk-blink 1s steps(1) infinite}
+  @keyframes bk-neon{0%,100%{text-shadow:0 0 4px #ff1a1a,0 0 10px #b30000}50%{text-shadow:0 0 8px #ff1a1a,0 0 22px #ff1a1a}}
+  .bk-h3{margin-top:2rem;font-family:"Courier New",Courier,monospace;font-size:1rem;text-transform:uppercase;letter-spacing:.12em;color:#ff1a1a;border-bottom:1px dashed #b30000;padding-bottom:.25rem}
+  .bk p{margin:.75rem 0;line-height:1.7}
+  .bk em{color:#8a8a8a}
+  .bk a{color:#00e5ff;text-decoration:none;background-image:linear-gradient(#00e5ff,#00e5ff);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s ease,color .2s ease;cursor:pointer}
+  .bk a:hover{color:#fff;background-size:100% 1px}
+  .bk-button{position:relative;display:inline-block;overflow:hidden;padding:.9rem 1.8rem;margin-top:.5rem;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1rem;letter-spacing:.05em;color:#fff !important;background:#ff1a1a;background-image:none !important;border:2px solid #fff;border-radius:4px;box-shadow:4px 4px 0 #b30000,0 0 20px rgba(255,26,26,.4);transition:transform .15s ease,box-shadow .15s ease;min-height:2.75rem}
+  .bk-button::before{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)}
+  .bk-button:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 #b30000,0 0 35px rgba(255,26,26,.8);animation:bk-wobble .4s ease-in-out}
+  .bk-button:hover::before{animation:bk-shine .7s ease-in-out}
+  .bk-button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #b30000}
+  @keyframes bk-shine{from{left:-75%}to{left:150%}}
+  @keyframes bk-wobble{0%,100%{transform:translate(-2px,-2px) rotate(-1deg)}25%{transform:translate(-2px,-2px) rotate(1.5deg)}50%{transform:translate(-2px,-2px) rotate(-1.5deg)}75%{transform:translate(-2px,-2px) rotate(1deg)}}
+  .bk-nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:1.5rem;font-family:"Courier New",Courier,monospace;font-size:.85rem}
+  .bk-nav button{background:none;border:none;color:#00e5ff;font:inherit;cursor:pointer;padding:10px 2px;text-transform:lowercase}
+  .bk-nav button:hover{color:#fff;text-decoration:underline}
+  .bk-listing{width:100%;border-collapse:collapse;font-family:"Courier New",Courier,monospace;font-size:.9rem}
+  .bk-listing th,.bk-listing td{padding:.5rem .6rem;text-align:left;border-bottom:1px dashed #222}
+  .bk-listing th{color:#8a8a8a;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+  .bk-listing .note{color:#8a8a8a}
+  .bk-listing button{background:none;border:none;color:#00e5ff;font:inherit;cursor:pointer;padding:6px 0;text-transform:lowercase}
+  .bk-listing button:hover{color:#fff;text-decoration:underline}
+  .bk-status{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed #222;font-family:"Courier New",Courier,monospace;font-size:.9rem}
+  .bk-dot::before{content:"\25cf";margin-right:.5rem}
+  .bk-up{color:#3dff7a}.bk-warn{color:#ffcc00}.bk-down{color:#ff1a1a}
+  .bk-log{margin:1rem 0;padding:1rem;overflow-x:auto;white-space:pre-wrap;text-align:left;font-family:"Courier New",Courier,monospace;font-size:.8rem;line-height:1.8;background:#000;border:1px solid #222}
+  .bk-log .t{color:#8a8a8a}.bk-log .i{color:#3dff7a}.bk-log .w{color:#ffcc00}.bk-log .e{color:#ff1a1a}
+  .bk-terminal{font-family:"Courier New",Courier,monospace;text-align:left;width:100%;max-width:720px;margin:0 auto;padding:2.5rem 1.5rem}
+  .bk-terminal p{margin:.4rem 0;opacity:0;animation:bk-type .4s ease forwards}
+  .bk-terminal p:nth-child(1){animation-delay:.3s}.bk-terminal p:nth-child(2){animation-delay:1.2s}.bk-terminal p:nth-child(3){animation-delay:2.1s}.bk-terminal p:nth-child(4){animation-delay:3s}.bk-terminal p:nth-child(5){animation-delay:3.9s}.bk-terminal p:nth-child(6){animation-delay:4.8s}.bk-terminal p:nth-child(7){animation-delay:5.7s}
+  .bk-terminal .ok{color:#3dff7a}.bk-terminal .bad{color:#ff1a1a}
+  @keyframes bk-type{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+  .bk-foot{width:100%;max-width:720px;margin:0 auto;padding:2rem 1.5rem;font-family:"Courier New",Courier,monospace;font-size:.8rem;color:#8a8a8a;border-top:1px solid #222}
+  .bk-foot p::before{content:"// ";color:#b30000}
+  .bk-foot.center{text-align:center}
+  #bkKey,#hubKey{cursor:default;user-select:none;padding:10px 4px;display:inline-block}
+  #bkToast{position:fixed;bottom:24px;left:50%;z-index:10000;max-width:90vw;padding:.7rem 1.2rem;font-family:"Courier New",Courier,monospace;font-size:.85rem;color:#fff;background:#000;border:1px solid #ff1a1a;box-shadow:0 0 18px rgba(255,26,26,.5);transform:translate(-50%,150%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease;text-transform:none;text-align:center}
+  #bkToast.show{transform:translate(-50%,0);opacity:1}
+  .bk-static{position:fixed;inset:0;z-index:9997;pointer-events:none;display:none;background:repeating-conic-gradient(#fff 0% 25%,#000 0% 50%) 0 0/6px 6px;opacity:.55;animation:bk-staticshake .15s steps(2) infinite}
+  .bk-static.on{display:block}
+  @keyframes bk-staticshake{0%{background-position:0 0}25%{background-position:3px -2px}50%{background-position:-4px 3px}75%{background-position:2px 4px}100%{background-position:-3px -3px}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#031018;font-family:var(--mono);font-size:.85rem;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .static-burst{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;opacity:.55;background:repeating-conic-gradient(#fff 0% 25%,#000 0% 50%) 0 0/6px 6px;animation:bk-staticshake .15s steps(2) infinite}
+  .static-burst.on{display:block}
+  footer{margin-top:84px;border-top:1px solid var(--line);padding:30px 0 46px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer .fw{font-weight:700;letter-spacing:-.01em;font-family:var(--condensed);font-stretch:condensed}
+  footer .fl{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;color:var(--ink-dim)}
+  footer .fl a{padding:10px 8px;display:inline-flex;align-items:center;text-decoration:none}
+  footer .fl a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rec i,.static-burst,.wordmark::before,.wordmark::after,body::before,.bk,.bk-h1,.bk-h2,.bk-rec,.bk-terminal p{animation:none}
+  }
+</style>
+
 </head>
 <body>
-  <!-- psst. try the Konami code. -->
-  <main class="center">
-    <h1>Jay's Backend</h1>
-    <h2>...how did you get here?</h2>
-    <p>Seriously. There's nothing here. It's literally just a backend.</p>
-    <p>Since you're already lost, you might as well go watch something good:</p>
-    <p><a class="button" href="https://youtube.com/soulstealerjay">[soul stealer jay] on YouTube</a></p>
-  </main>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="static-burst" id="staticBurst" aria-hidden="true"></div>
 
-  <footer class="center">
-    <p><span id="key">&copy;</span> 2026 Soul Stealer Jay (Jay Rose) · <a href="privacy.html">Privacy Policy</a></p>
+<div class="wrap">
+
+  <div class="topstrip">
+    <span class="rec"><i aria-hidden="true"></i> rec - soulstealerjay.fyi</span>
+    <nav class="topnav" aria-label="site">
+      <a href="#videos">videos</a>
+      <a href="#shorts">shorts</a>
+      <a href="#music">music</a>
+      <a href="#about">about</a>
+      <a href="#privacy">privacy</a>
+    </nav>
+  </div>
+
+  <header class="bump">
+    <h1 class="wordmark" id="wordmark" data-text="[soul stealer jay]" title="[soul stealer jay]">[soul stealer jay]</h1>
+    <p class="tagline"><strong>gaming reviews and gameplay.</strong>
+      occasional original music and tech videos.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="https://www.youtube.com/channel/UC1q0DCUD19oQChl6smERqIw" target="_blank" rel="noopener">watch on youtube <span class="arr">&#8599;</span></a>
+      <a class="btn ghost" href="#music">the music <span class="arr">&#8595;</span></a>
+    </div>
+    <p class="fineprint">all video links are plain links to youtube, no embedded players. this site sets no cookies and runs no analytics; see <a href="#privacy" style="text-underline-offset:3px">privacy</a>.</p>
+  </header>
+
+  <section id="videos">
+    <div class="sec-head"><span class="no">01 /</span><h2>latest videos - long-form</h2></div>
+    <p class="sec-sub">the newest long-form uploads. each title links directly to the video on youtube.</p>
+
+    <!-- VIDEOS:LONGFORM:START -->
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/watch?v=O8sFysBYm74" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 1<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">i think i&rsquo;m bad at fall guys</span>
+          <span class="vid-meta" style="display:block">november 28, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=Ck1wtC3AZ_c" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 2<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">grand theft auto vi: a genuine masterpiece</span>
+          <span class="vid-meta" style="display:block">november 23, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=MsoqtLP-RVo" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 3<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">fortnite is infested with slop.</span>
+          <span class="vid-meta" style="display:block">november 22, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=3TYsHNQO1uM" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 4<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">youtube&rsquo;s ai generated thumbnails are not good :)</span>
+          <span class="vid-meta" style="display:block">november 20, 2026</span>
+        </span>
+      </a>
+    </div>
+    <!-- VIDEOS:LONGFORM:END -->
+  </section>
+
+  <section id="shorts">
+    <div class="sec-head"><span class="no">02 /</span><h2>latest shorts</h2></div>
+    <p class="sec-sub">the newest short-form uploads. each title links directly to the short on youtube.</p>
+
+    <!-- VIDEOS:SHORTS:START -->
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/shorts/kD2NrYF__Oo" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 1<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">gogogogogogo #gaming</span>
+          <span class="vid-meta" style="display:block">november 28, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/shorts/dviiHGb5XjQ" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 2<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">this was not worth my time. #fortnite #jaxdigitalcircus #tadc #gaming</span>
+          <span class="vid-meta" style="display:block">november 23, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/shorts/DLIL5VCg3ok" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 3<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">i knew she was a freeloader #gaming #fortnite</span>
+          <span class="vid-meta" style="display:block">november 23, 2026</span>
+        </span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/shorts/m7rXvMch1QY" target="_blank" rel="noopener">
+        <span class="vid-rank">no. 4<span class="dot"></span></span>
+        <span>
+          <span class="vid-title">its gonna be a greeeeaat day... #gaming #tadc #horror #fortnite</span>
+          <span class="vid-meta" style="display:block">november 23, 2026</span>
+        </span>
+      </a>
+    </div>
+    <!-- VIDEOS:SHORTS:END -->
+  </section>
+
+  <section id="music">
+    <div class="sec-head"><span class="no">03 /</span><h2>music</h2></div>
+    <p class="sec-sub">original electronic music, released on the channel and collected on two albums.</p>
+    <div class="music-grid">
+      <div class="album">
+        <span class="yr">2019 - album one</span>
+        <h3>the muse</h3>
+        <p>the first album.</p>
+      </div>
+      <div class="album">
+        <span class="yr">2022 - album two</span>
+        <h3>the album with no name</h3>
+        <p>the second album.</p>
+      </div>
+    </div>
+    <div class="tracks">
+      <span class="lbl">tracks to start with:</span>
+      <span class="track">run</span>
+      <span class="track">wake</span>
+      <span class="track">falling</span>
+      <span class="track">heroes</span>
+      <span class="track">jungle</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="no">04 /</span><h2>about</h2></div>
+    <div class="about-bump">
+      <blockquote>&ldquo;i upload music, reviews, gameplays, among other things. :)&rdquo;</blockquote>
+      <p class="who">
+        - the channel description<br />
+        jay · soul stealer jay · new york city<br />
+        business &amp; hellos: jayboy1303(at)gmail.com
+      </p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="sec-head"><span class="no">05 /</span><h2>privacy</h2></div>
+    <div class="privacy">
+      <h3>what this site itself does: nothing</h3>
+      <p><strong>this site collects nothing.</strong> no accounts, no forms, no comments, no analytics, no fingerprinting, and no cookies set by the site itself. there are no embedded video players either: every video here is a plain link, so nothing loads from youtube until you decide to click one. if you email me, i only use your address to reply.</p>
+
+      <h3>third parties are third parties</h3>
+      <p>any trackers run by third parties, youtube and any other site you reach through a link here, are <strong>out of my control, and i have no access to them</strong>. i don&rsquo;t see that data, i can&rsquo;t pull it up, and i can&rsquo;t hand it to anyone. what those services do once you&rsquo;re on their turf is governed by their own privacy policies, not this page. i&rsquo;m not responsible for their privacy practices.</p>
+
+      <h3>contact</h3>
+      <p>questions? email jayboy1303(at)gmail.com (replace &ldquo;(at)&rdquo; with &ldquo;@&rdquo;).</p>
+      <p class="updated">last updated: november 2026</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fw">[soul stealer jay]</span>
+    <span class="fl">
+      <a href="https://www.youtube.com/channel/UC1q0DCUD19oQChl6smERqIw" target="_blank" rel="noopener">youtube</a>
+      <a href="#privacy">privacy</a>
+      <span id="hubKey" title="">&copy;</span><span style="padding:10px 4px">jay</span>
+    </span>
   </footer>
+
+</div>
+
+<div class="bk" id="backend" role="region" aria-label="jay's backend">
+  <span class="bk-rec" aria-hidden="true">&#9679; rec</span>
+
+  <div class="bk-view center on" data-view="home">
+    <main style="display:flex;flex-direction:column;align-items:center">
+      <h1 class="bk-h1" id="bkTitle">jay's backend</h1>
+      <h2 class="bk-h2" id="bkSub">...how did you get here?</h2>
+      <p>seriously. there's nothing here. it's literally just a backend.</p>
+      <p>since you're already lost, you might as well go watch something good:</p>
+      <p><a class="bk-button" href="https://www.youtube.com/channel/UC1q0DCUD19oQChl6smERqIw" target="_blank" rel="noopener">[soul stealer jay] on youtube</a></p>
+      <p style="margin-top:2rem"><button type="button" data-goto="surface" style="background:none;border:none;color:#8a8a8a;font-family:'Courier New',monospace;cursor:pointer;padding:12px;text-transform:lowercase">&larr; return to the surface</button></p>
+    </main>
+    <footer class="bk-foot center">
+      <p><span id="bkKey">&copy;</span> 2026 soul stealer jay (jay rose) &middot; <a href="#" data-goto="privacy">privacy policy</a></p>
+    </footer>
+  </div>
+
+  <div class="bk-view" data-view="about">
+    <main class="bk-main">
+      <nav class="bk-nav"><button data-goto="home">&larr; home</button><button data-goto="about">about</button><button data-goto="privacy">privacy</button></nav>
+      <h1 class="bk-h1">about</h1>
+      <h2 class="bk-h2-static bk-h2">who runs this place</h2>
+      <p>i'm jay, also known as soul stealer jay or jay rose, depending on the day. i make videos on <a href="https://www.youtube.com/channel/UC1q0DCUD19oQChl6smERqIw" target="_blank" rel="noopener">youtube</a>.</p>
+      <p>this site is the backend of that whole operation. it's mostly a joke, partly a place to experiment with web stuff, and entirely free of trackers, accounts and analytics that i've added myself.</p>
+      <p>if you want to see what i actually make, the youtube link is the way to go. if you want to find the weird parts of this site, poke around. there are a few hidden things.</p>
+      <h3 class="bk-h3">contact</h3>
+      <p>email: jayboy1303(at)gmail.com (swap "(at)" for "@").</p>
+    </main>
+    <footer class="bk-foot"><p>&copy; 2026 soul stealer jay (jay rose) &middot; <a href="#" data-goto="privacy">privacy policy</a></p></footer>
+  </div>
+
+  <div class="bk-view" data-view="files">
+    <main class="bk-main">
+      <nav class="bk-nav"><button data-goto="home">&larr; home</button><button data-goto="files">files</button><button data-goto="status">status</button><button data-goto="logs">logs</button><button data-goto="about">about</button></nav>
+      <h1 class="bk-h1">index of /</h1>
+      <h2 class="bk-h2">you weren't supposed to see this</h2>
+      <table class="bk-listing">
+        <tr><th>name</th><th>note</th></tr>
+        <tr><td><button data-goto="home">index.html</button></td><td class="note">the front door</td></tr>
+        <tr><td><button data-goto="status">status.html</button></td><td class="note">is it working? kind of</td></tr>
+        <tr><td><button data-goto="logs">logs.html</button></td><td class="note">they know what you did</td></tr>
+        <tr><td><button data-goto="about">about.html</button></td><td class="note">who runs this place</td></tr>
+        <tr><td>todo.txt</td><td class="note">1. figure out what this site is for</td></tr>
+        <tr><td><a href="https://matias.ma/nsfw/" target="_blank" rel="noopener noreferrer">do_not_open.exe</a></td><td class="note">told you not to open it</td></tr>
+        <tr><td>passwords.txt</td><td class="note">nice try. this file doesn't exist.</td></tr>
+        <tr><td>database/</td><td class="note">there is no database</td></tr>
+      </table>
+    </main>
+    <footer class="bk-foot"><p>soulstealerjay.fyi</p></footer>
+  </div>
+
+  <div class="bk-view" data-view="status">
+    <main class="bk-main">
+      <nav class="bk-nav"><button data-goto="home">&larr; home</button><button data-goto="files">files</button><button data-goto="status">status</button><button data-goto="logs">logs</button><button data-goto="about">about</button></nav>
+      <h1 class="bk-h1">status</h1>
+      <h2 class="bk-h2">all systems... something</h2>
+      <div class="bk-status"><span>backend</span><span class="bk-up bk-dot">running (allegedly)</span></div>
+      <div class="bk-status"><span>database</span><span class="bk-down bk-dot">does not exist</span></div>
+      <div class="bk-status"><span>visitor tracking</span><span class="bk-down bk-dot">0 users tracked</span></div>
+      <div class="bk-status"><span>cookies (this page)</span><span class="bk-up bk-dot">none</span></div>
+      <div class="bk-status"><span>css</span><span class="bk-warn bk-dot">excessive</span></div>
+      <div class="bk-status"><span>scanline generator</span><span class="bk-up bk-dot">operational</span></div>
+      <div class="bk-status"><span>rec light</span><span class="bk-warn bk-dot">blinking, forever</span></div>
+      <div class="bk-status"><span>vibes</span><span class="bk-warn bk-dot">unstable</span></div>
+      <div class="bk-status"><span>purpose of this site</span><span class="bk-down bk-dot">unknown</span></div>
+      <p><em>last checked: whenever you loaded this page. this page is static, so none of this is real monitoring.</em></p>
+    </main>
+    <footer class="bk-foot"><p>soulstealerjay.fyi</p></footer>
+  </div>
+
+  <div class="bk-view" data-view="logs">
+    <main class="bk-main">
+      <nav class="bk-nav"><button data-goto="home">&larr; home</button><button data-goto="files">files</button><button data-goto="status">status</button><button data-goto="logs">logs</button><button data-goto="about">about</button></nav>
+      <h1 class="bk-h1">logs</h1>
+      <h2 class="bk-h2">very real, very serious</h2>
+      <pre class="bk-log"><span class="t">[00:00:01]</span> <span class="i">INFO </span> backend started. nobody asked for this.
+<span class="t">[00:00:02]</span> <span class="i">INFO </span> loading 400 lines of CSS. this took a while.
+<span class="t">[00:00:03]</span> <span class="w">WARN </span> visitor arrived. reason unknown.
+<span class="t">[00:00:04]</span> <span class="i">INFO </span> visitor asked: "how did you get here?"
+<span class="t">[00:00:05]</span> <span class="e">ERROR</span> no answer found. the question is the whole site.
+<span class="t">[00:00:09]</span> <span class="w">WARN </span> visitor is reading the logs. this is not a feature.
+<span class="t">[00:00:14]</span> <span class="i">INFO </span> attempting to find personal data on visitor...
+<span class="t">[00:00:15]</span> <span class="i">INFO </span> result: none. we don't collect any.
+<span class="t">[00:00:20]</span> <span class="w">WARN </span> REC light still blinking. cause: CSS. fix: none.
+<span class="t">[00:00:31]</span> <span class="e">ERROR</span> database not found. (there was never a database.)
+<span class="t">[00:00:42]</span> <span class="i">INFO </span> reminder: the YouTube link works. unlike this site's purpose.
+<span class="t">[00:00:58]</span> <span class="i">INFO </span> end of log. go outside.</pre>
+    </main>
+    <footer class="bk-foot"><p>soulstealerjay.fyi</p></footer>
+  </div>
+
+  <div class="bk-view" data-view="secret">
+    <main class="bk-terminal">
+      <p class="ok">&gt; access granted.</p>
+      <p>&gt; locating the real backend...</p>
+      <p>&gt; found it. it's a folder of files.</p>
+      <p>&gt; no secrets. no database. no tracking.</p>
+      <p class="bad">&gt; the only thing watching you is the REC light, and it's just CSS.</p>
+      <p><a href="#" data-goto="files">&gt; open the file directory</a></p>
+      <p><a href="#" data-goto="surface">&gt; return to the surface</a></p>
+    </main>
+  </div>
+
+  <div class="bk-view" data-view="privacy">
+    <main class="bk-main">
+      <p><a href="#" data-goto="home">&larr; back home</a></p>
+      <h1 class="bk-h1">privacy policy</h1>
+      <p><em>last updated: november 2026</em></p>
+      <h3 class="bk-h3">information we collect</h3>
+      <p>this site doesn't have accounts, forms, or comments. if you email me, i only use your address to reply.</p>
+      <h3 class="bk-h3">cookies and advertising</h3>
+      <p>this site may use google adsense to display ads. google, as a third-party vendor, uses cookies to serve ads based on your prior visits to this and other websites. google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.</p>
+      <p>you can opt out of personalized advertising in <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">google ads settings</a>.</p>
+      <h3 class="bk-h3">third-party links</h3>
+      <p>this site links to youtube and possibly other sites. i'm not responsible for their privacy practices.</p>
+      <h3 class="bk-h3">contact</h3>
+      <p>questions? email jayboy1303(at)gmail.com (replace "(at)" with "@").</p>
+    </main>
+    <footer class="bk-foot"><p>&copy; 2026 soul stealer jay (jay rose)</p></footer>
+  </div>
+
+  <div class="bk-view center" data-view="404">
+    <main style="display:flex;flex-direction:column;align-items:center">
+      <h1 class="bk-h1">404</h1>
+      <h2 class="bk-h2">this part of the backend doesn't exist</h2>
+      <p>you got lost in a place that was already lost. how the fuck did you do that?</p>
+      <p><a class="bk-button" href="#" data-goto="home">go back to the nothing</a></p>
+    </main>
+  </div>
+</div>
+<div id="bkToast" role="status" aria-live="polite"></div>
+<div class="bk-static" id="bkStatic" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var hubToast = document.getElementById('toast');
+  var bkToast = document.getElementById('bkToast');
+  var backend = document.getElementById('backend');
+  var timers = {};
+  function toastIn(el, msg, ms){
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(timers[el.id]);
+    timers[el.id] = setTimeout(function(){ el.classList.remove('show'); }, ms || 3500);
+  }
+  function toast(msg, ms){ toastIn(backend.classList.contains('open') ? bkToast : hubToast, msg, ms); }
+  function multiClick(el, n, ms, fn){
+    if(!el) return;
+    var count = 0, timer = null;
+    el.addEventListener('click', function(){
+      count++;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ count = 0; }, ms);
+      if(count >= n){ count = 0; fn(); }
+    });
+  }
+  function showView(name){
+    var views = backend.querySelectorAll('.bk-view');
+    for(var i = 0; i < views.length; i++){
+      views[i].classList.toggle('on', views[i].getAttribute('data-view') === name);
+    }
+    backend.scrollTop = 0;
+
+    if(name === 'secret'){
+      var term = backend.querySelector('[data-view="secret"] .bk-terminal');
+      var clone = term.cloneNode(true);
+      term.parentNode.replaceChild(clone, term);
+    }
+  }
+  function unlock(view){
+    backend.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    showView(view || 'home');
+  }
+  function lock(){
+    backend.classList.remove('open');
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+  }
+  var gotos = backend.querySelectorAll('[data-goto]');
+  for(var g = 0; g < gotos.length; g++){
+    gotos[g].addEventListener('click', function(e){
+      e.preventDefault();
+      var t = this.getAttribute('data-goto');
+
+      if(t === 'surface'){ lock(); return; }
+      showView(t);
+    });
+  }
+
+  var hubStatic = document.getElementById('staticBurst');
+  var bkStatic = document.getElementById('bkStatic');
+  function staticBurst(){
+    var s = backend.classList.contains('open') ? bkStatic : hubStatic;
+    s.classList.add('on');
+    setTimeout(function(){ s.classList.remove('on'); }, 1500);
+  }
+
+  var konami = ['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
+  var kPos = 0;
+  var words = {
+    jay: "that's me.",
+    rose: "by any other name, still a backend.",
+    sudo: "nice try. permission denied.",
+    backend: "you're standing in it.",
+    youtube: "the big red button is right there."
+  };
+  var buffer = "";
+  document.addEventListener('keydown', function(e){
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var raw = e.key || '';
+    var k = raw.length === 1 ? raw.toLowerCase() : raw.toLowerCase();
+    kPos = (k === konami[kPos]) ? kPos + 1 : (k === konami[0] ? 1 : 0);
+    if(kPos === konami.length){
+      kPos = 0;
+
+      var wasOpen = backend.classList.contains('open');
+      staticBurst();
+      toast("CHANNEL CHANGED. NOTHING IS ON.");
+      setTimeout(function(){
+        if(wasOpen){ lock(); } else { unlock('home'); }
+      }, 900);
+    }
+    if(raw.length === 1){
+      buffer = (buffer + k).slice(-10);
+      for(var w in words){
+        if(buffer.endsWith(w)){
+          toast(words[w]);
+          if(w === 'backend' && !backend.classList.contains('open')){
+            setTimeout(function(){ unlock('home'); }, 700);
+          }
+          buffer = "";
+          break;
+        }
+      }
+    }
+  });
+
+  function whiteMode(){
+    var on = document.documentElement.classList.toggle('inverted');
+    document.body.classList.toggle('white-mode', on);
+    toast(on ? "WHITE MODE. WHY WOULD YOU DO THIS." : "back to the dark. good choice.");
+  }
+  multiClick(document.getElementById('wordmark'), 5, 2000, whiteMode);
+  multiClick(document.getElementById('bkTitle'), 5, 2000, whiteMode);
+
+  var sub = document.getElementById('bkSub');
+  if(sub){
+    var lines = [sub.textContent, "...seriously, how?", "...did someone send you?", "...are you lost or just nosy?", "...there's really nothing here.", "...okay, there's a little something here."];
+    var li = 0;
+    multiClick(sub, 3, 1500, function(){
+      li = (li + 1) % lines.length;
+      sub.textContent = lines[li];
+    });
+  }
+
+  multiClick(document.getElementById('hubKey'), 3, 1500, function(){ unlock('secret'); });
+  multiClick(document.getElementById('bkKey'), 3, 1500, function(){ showView('secret'); });
+
+  var idle = null;
+  function resetIdle(){
+    clearTimeout(idle);
+    idle = setTimeout(function(){
+      toast("still there? the backend is watching. (it isn't. nothing is collected.)", 6000);
+    }, 45000);
+  }
+  ['mousemove','keydown','touchstart','scroll'].forEach(function(ev){
+    document.addEventListener(ev, resetIdle, { passive: true });
+  });
+  resetIdle();
+
+  console.log(
+    "%c[soul stealer jay]%c\nOh, you opened DevTools. Respect.\nThere's a secret page. Try clicking the \u00a9 in the footer three times.",
+    "color:#ff1a1a;font-size:20px;font-weight:bold;",
+    "color:#aaa;font-size:12px;"
+  );
+})();
+</script>
+
 </body>
 </html>
